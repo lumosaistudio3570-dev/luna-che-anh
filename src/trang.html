@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>LUNA Che Ảnh: che thông tin riêng trước khi đăng</title>
+<meta name="description" content="Che số điện thoại, địa chỉ, biển số, mã QR và gỡ toạ độ ẩn trong ảnh trước khi đăng mạng. Miễn phí, mã nguồn mở, ảnh không rời máy bạn.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="theme-color" content="#ffd60a">
+<!--THEM-->
+<style>/*CSS*/</style>
+</head>
+<body>
+<header>
+  <h1>LUNA Che Ảnh</h1>
+  <button id="chon2" type="button">Thêm ảnh</button>
+</header>
+
+<main id="cho">
+  <div class="moi">
+    <h2>Che trước, đăng sau.</h2>
+    <p>Che số điện thoại, địa chỉ, biển số, mã QR trên ảnh, và gỡ luôn toạ độ nơi chụp nằm ẩn trong tệp.</p>
+    <button id="chon" type="button" class="chinh">Chọn ảnh</button>
+    <p class="nho">Hoặc kéo thả ảnh vào đây, hoặc dán bằng Ctrl+V.</p>
+    <img class="tem" alt="" src="/*KHIA*/">
+  </div>
+  <ul class="nhac">
+    <li>Số điện thoại, địa chỉ nhà</li><li>Mã QR, mã vận đơn</li><li>Biển số xe</li><li>Tên trường, lớp của con</li><li>Tin nhắn, thông báo đang hiện</li><li>Thẻ, giấy tờ, vé máy bay</li>
+  </ul>
+</main>
+
+<main id="lam">
+  <div class="cot">
+    <div class="thanh" role="toolbar" aria-label="Cách che">
+      <button type="button" data-kieu="den" aria-pressed="true"><i class="den"></i>Tô đen</button>
+      <button type="button" data-kieu="o" aria-pressed="false"><i class="o"></i>Ô màu</button>
+      <button type="button" data-kieu="khia" aria-pressed="false"><img alt="" src="/*KHIA*/">KHỊA</button>
+      <button type="button" data-kieu="luna" aria-pressed="false"><img alt="" src="/*LUNA*/">LUNA</button>
+      <button type="button" data-kieu="lumos" aria-pressed="false"><img alt="" src="/*LUMOS*/">LUMOS</button>
+      <button type="button" data-kieu="tay" aria-pressed="false">Kéo ảnh</button>
+    </div>
+    <div id="ban"><canvas id="khung" aria-label="Ảnh đang sửa. Kéo để che một vùng."></canvas></div>
+    <div class="duoi">
+      <span id="dem" aria-live="polite"></span>
+      <button id="hoan" type="button">Hoàn tác</button><button id="xoa" type="button">Xoá ô</button>
+      <span class="pz"><button id="be" type="button" aria-label="Thu nhỏ">−</button><span id="phan">100%</span><button id="to" type="button" aria-label="Phóng to">+</button></span>
+    </div>
+    <div id="hang" hidden></div>
+  </div>
+  <aside>
+    <section id="an" aria-live="polite"></section>
+    <button id="luu" type="button" class="chinh">Lưu ảnh đã che</button>
+    <button id="gui" type="button" hidden>Gửi hoặc lưu vào Ảnh</button>
+    <button id="chep" type="button">Chép để dán</button>
+    <button id="bo" type="button" class="nhat">Bỏ ảnh này</button>
+  </aside>
+</main>
+
+<footer>
+  <p>Ảnh được xử lý ngay trong trình duyệt và không gửi đi đâu. Muốn chắc hơn nữa, ngắt mạng rồi dùng vẫn chạy.</p>
+  <p><a href="https://github.com/lumosaistudio3570-dev/luna-che-anh" rel="noopener">Mã nguồn mở, giấy phép MIT</a> · Quà của <a href="https://luna-ai-market.luna-ai-market.workers.dev/" rel="noopener">LUNA</a></p>
+</footer>
+<input id="tep" type="file" accept="image/*" multiple hidden>
+<div id="noi" role="status"></div>
+<noscript>Trang này cần JavaScript để che ảnh ngay trên máy bạn.</noscript>
+<script>/*JS*/</script>
+</body>
+</html>
