@@ -63,7 +63,7 @@ cv.addEventListener('pointerdown', e => {
   ngon.add(e.pointerId); if (ngon.size > 1) { if (keo?.moi) dang.vung.pop(); keo = null; ve(); return }
   if (e.button || kieu === 'tay') return
   e.preventDefault(); cv.setPointerCapture(e.pointerId); const [x, y] = cho(e), p = px(), v = dang.vung[chon]
-  if (v && Math.hypot(x - v.x - v.w, y - v.y - v.h) < 22 * p) { ghiLich(); keo = { v, co: 1 }; return }
+  if (v && Math.hypot(x - v.x - v.w, y - v.y - v.h) < (e.pointerType === 'mouse' ? 10 : 20) * p) { ghiLich(); keo = { v, co: 1 }; return }
   const i = dang.vung.findLastIndex(r => x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h)
   if (i >= 0) { chon = i; chamVao = true; ghiLich(); keo = { v: dang.vung[i], dx: x - dang.vung[i].x, dy: y - dang.vung[i].y, dung: 1 }; ve(); return }
   ghiLich(); dang.vung.push({ x, y, w: 0, h: 0, kieu }); chon = dang.vung.length - 1; chamVao = false; keo = { v: dang.vung[chon], moi: 1, x, y }
